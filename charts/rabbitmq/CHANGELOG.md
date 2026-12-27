@@ -14,6 +14,12 @@
 
 ## [UNRELEASED]
 
+## [v0.8.2] - 2026-12-27
+
+### Changed
+
+- Upgraded `rabbitmq` image from `4.4.1-management` to `4.4.2-management`
+
 ## [v0.8.1] - 2026-11-18
 
 ### Changed
