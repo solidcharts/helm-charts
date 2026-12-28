@@ -148,6 +148,26 @@ entries:
     version: 0.3.2
   rabbitmq:
   - apiVersion: v2
+    appVersion: 4.4.2-management
+    created: "2026-12-28T07:49:35.890336912Z"
+    dependencies:
+    - name: shared
+      repository: oci://ghcr.io/solidcharts/helm-charts
+      version: 0.X.X
+    description: 'A Helm chart for RabbitMQ. '
+    digest: a7a1dbf3d556669dd338f2d656055866c81327e274a4efe6427ff0e34df40d3c
+    icon: https://raw.githubusercontent.com/solidcharts/helm-charts/main/charts/rabbitmq/icon.png
+    maintainers:
+    - email: solidcharts@przemeknowak.com
+      name: pnowy
+    name: rabbitmq
+    sources:
+    - https://github.com/solidcharts/helm-charts/
+    type: application
+    urls:
+    - https://github.com/solidcharts/helm-charts/releases/download/rabbitmq-0.8.2/rabbitmq-0.8.2.tgz
+    version: 0.8.2
+  - apiVersion: v2
     appVersion: 4.4.1-management
     created: "2026-11-18T08:03:59.361131979Z"
     dependencies:
@@ -1009,4 +1029,4 @@ entries:
     urls:
     - https://github.com/solidcharts/helm-charts/releases/download/thanos-0.5.0/thanos-0.5.0.tgz
     version: 0.5.0
-generated: "2026-11-18T08:03:59.361307148Z"
+generated: "2026-12-28T07:49:36.259634038Z"
