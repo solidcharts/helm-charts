@@ -19,7 +19,9 @@
       "filePatterns": [
         "/^({{#each (distinct (lookupArray upgrades \"packageFileDir\"))}}{{{.}}}{{#unless @last}}|{{/unless}}{{/each}})/Chart\\.(yaml|yml)$/"
       ],
-      "matchStrings": ["version:\\s(?<version>[^\\s]+)"],
+      "matchStrings": [
+        "version:\\s(?<version>[^\\s]+)"
+      ],
       "bumpType": "{{#if isPatch}}patch{{else}}minor{{/if}}"
     }
   ],
@@ -50,6 +52,22 @@
       ],
       "depNameTemplate": "quay.io/thanos/thanos",
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Keep the helm-docs version in sync (workflows + pre-commit)",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/",
+        "/^\\.pre-commit-config\\.yaml$/"
+      ],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=github-releases depName=norwoodj/helm-docs\\s*\\n\\s*HELM_DOCS_VERSION:\\s*\"(?<currentValue>[^\"]+)\"",
+        "#\\s*renovate:\\s*datasource=github-releases depName=norwoodj/helm-docs\\s*\\n\\s*rev:\\s*v(?<currentValue>\\S+)",
+        "entry:\\s*jnorwood/helm-docs:v(?<currentValue>\\S+)"
+      ],
+      "depNameTemplate": "norwoodj/helm-docs",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.*)$"
     }
   ],
   "packageRules": [
@@ -68,6 +86,15 @@
       "branchName": "renovate/{{{packageFileDir}}}",
       "commitMessagePrefix": "deps({{{packageFileDir}}}): ",
       "commitMessageTopic": "upgrade image to {{{newVersion}}}"
+    },
+    {
+      "matchDepNames": [
+        "norwoodj/helm-docs"
+      ],
+      "branchName": "renovate/helm-docs",
+      "commitMessagePrefix": "chore(ci): ",
+      "commitMessageTopic": "update helm-docs to v{{{newVersion}}}",
+      "groupName": "helm-docs"
     }
   ]
 }

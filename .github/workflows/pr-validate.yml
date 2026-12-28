@@ -53,17 +53,58 @@ jobs:
       chart_dir: charts
       target_branch: main
       excluded_charts: shared
-      helm_docs: true
-      helm_docs_args: --template-files=./_templates.gotmpl --template-files=./_chart-readme.md.gotmpl
+      # The reusable workflow installs helm-docs `latest`, which silently drifts away from
+      # the version used by renovate-autofix and pre-commit. Run the check ourselves instead.
+      helm_docs: false
       changelog: true
       ah_lint: true
       kubeconform: true
       kubeconform_k8s_versions: ${{ needs.setup.outputs.k8s_versions }}
       helm_extra_args: "--timeout 600s"
 
+  helm_docs:
+    name: Helm docs
+    needs: setup
+    if: needs.setup.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      # renovate: datasource=github-releases depName=norwoodj/helm-docs
+      HELM_DOCS_VERSION: "1.16.1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install helm-docs
+        run: |
+          set -euo pipefail
+
+          curl -sSLo helm-docs.tar.gz \
+            "https://github.com/norwoodj/helm-docs/releases/download/v${HELM_DOCS_VERSION}/helm-docs_${HELM_DOCS_VERSION}_Linux_x86_64.tar.gz"
+          tar -xzf helm-docs.tar.gz helm-docs
+          sudo install -m 0755 helm-docs /usr/local/bin/helm-docs
+          rm -f helm-docs.tar.gz helm-docs
+          helm-docs --version
+
+      - name: Check documentation is up to date
+        run: |
+          set -euo pipefail
+
+          helm-docs --template-files=./_templates.gotmpl --template-files=./_chart-readme.md.gotmpl
+          if [[ -n "$(git status --porcelain --untracked-files=no)" ]]
+          then
+            echo "::error::Documentation not up to date; please run helm-docs (or pre-commit) and commit the changes!"
+            git --no-pager diff
+            exit 1
+          fi
+
   check:
     name: Check
-    needs: validate
+    needs:
+      - validate
+      - helm_docs
     if: always()
     runs-on: ubuntu-latest
     defaults:
@@ -74,7 +115,10 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "${{ needs.validate.result }}" == "failure" ]] || [[ "${{ needs.validate.result }}" == "cancelled" ]]; then
-            echo "::error::Workflow failed!"
-            exit 1
-          fi
+          for result in "${{ needs.validate.result }}" "${{ needs.helm_docs.result }}"
+          do
+            if [[ "${result}" == "failure" ]] || [[ "${result}" == "cancelled" ]]; then
+              echo "::error::Workflow failed!"
+              exit 1
+            fi
+          done

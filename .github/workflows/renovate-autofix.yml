@@ -25,7 +25,9 @@ permissions:
   contents: write
 
 env:
-  HELM_DOCS_VERSION: "1.16.1" # keep in sync with .pre-commit-config.yaml
+  # Keep in sync with .pre-commit-config.yaml and pr-validate.yml (Renovate bumps all three).
+  # renovate: datasource=github-releases depName=norwoodj/helm-docs
+  HELM_DOCS_VERSION: "1.16.1"
 
 jobs:
   autofix:
