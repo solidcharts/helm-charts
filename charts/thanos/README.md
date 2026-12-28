@@ -10,7 +10,7 @@ This chart is a replacement for Bitnami Thanos chart.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | pnowy | <solidcharts@przemeknowak.com> |  |
 
