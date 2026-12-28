@@ -5,10 +5,10 @@ repos:
       - id: end-of-file-fixer
       - id: trailing-whitespace
   - repo: https://github.com/norwoodj/helm-docs
-    rev: v1.14.2
+    rev: v1.16.1
     hooks:
       - id: helm-docs-container
-        entry: jnorwood/helm-docs:v1.14.2
+        entry: jnorwood/helm-docs:v1.16.1
         args:
           - --template-files=./_templates.gotmpl
           - --template-files=./_chart-readme.md.gotmpl

@@ -6,7 +6,7 @@ A Helm chart for RabbitMQ.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | pnowy | <solidcharts@przemeknowak.com> |  |
 
